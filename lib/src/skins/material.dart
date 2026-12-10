@@ -8,7 +8,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../enums/button_type.dart';
 import '../enums/accessory_type.dart';
@@ -819,7 +819,7 @@ class MaterialSettingsSkin extends DefaultSkin {
             child: Align(
               alignment: AlignmentDirectional.centerEnd,
               child: Switch(
-                activeColor: switchActiveColor(context, widgetStates: widgetStates, extraInfo: extraInfo),
+                activeThumbColor: switchActiveColor(context, widgetStates: widgetStates, extraInfo: extraInfo),
                 inactiveThumbColor: switchInactiveThumbColor(context, widgetStates: widgetStates, extraInfo: extraInfo),
                 activeTrackColor: switchActiveTrackColor(context, widgetStates: widgetStates, extraInfo: extraInfo),
                 inactiveTrackColor: switchInactiveTrackColor(context, widgetStates: widgetStates, extraInfo: extraInfo),

@@ -30,6 +30,11 @@ dependencies:
   gizmos_settings_screen: any
 ```
 
+### Flutter 3.50 / `material_ui` migration (0.6.0+)
+
+Starting with 0.6.0, this package requires Flutter 3.50 or later and uses [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) instead of the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart`. These are separate copies, not re-exports, so your app must migrate to `material_ui`/`cupertino_ui` at the same time. Otherwise the settings screen will read a different `Theme` from your app's, and its types won't match yours. If you set `localizationsDelegates`, use `material_ui`'s `GlobalMaterialLocalizations` and `cupertino_ui`'s `GlobalCupertinoLocalizations`.
+
+
 ## Import the library
 
 ```dart

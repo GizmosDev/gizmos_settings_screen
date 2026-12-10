@@ -56,3 +56,16 @@
 ### Additions:
 
 #### Extensions:
+
+
+## 0.6.0 - 2026/12/10
+
+### Notes:
+  * [Breaking] Migrated to Flutter 3.50: replaced the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports with [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Apps using this package must migrate to `material_ui`/`cupertino_ui` at the same time, since their `ThemeData`, `Theme` and widgets are different types from `flutter/material`'s.
+  * Added `material_ui: ^1.11.1` and `cupertino_ui: ^1.1.7` dependencies
+  * Bumped requirements: sdk `>=3.14.0 <4.0.0`, flutter `>=3.50.0`
+  * Replaced the deprecated `Switch.activeColor` with `activeThumbColor`
+
+### Additions:
+
+#### Extensions:
