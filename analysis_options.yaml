@@ -32,7 +32,11 @@ linter:
     library_private_types_in_public_api: false
 
 analyzer:
-  exclude: [build/**, lib/l10n/generated/**]
+  exclude:
+    - build/**
+    - lib/l10n/generated/**
+    - android/**
+    - ios/**
   errors:
     todo: ignore
 
