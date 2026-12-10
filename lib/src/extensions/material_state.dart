@@ -8,7 +8,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Helpful extentions on [Set<WidgetState>]
 extension WidgetStateSetAdditions on Set<WidgetState> {

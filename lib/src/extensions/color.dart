@@ -8,7 +8,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Helpful extensions on [Color]
 // Based on code here: https://stackoverflow.com/a/50081214/144857
