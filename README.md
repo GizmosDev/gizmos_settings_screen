@@ -39,12 +39,12 @@ To build the included example app on Android you need Gradle 9.5.0, Android Grad
 |---|---|
 | Android | ✅ |
 | iOS | ✅ |
-| Linux | ❔ Untested |
+| Linux | ✅ |
 | macOS | ❔ Untested |
 | Windows | ❔ Untested |
-| Web | ❔ Untested |
+| Web | ✅ JavaScript and WebAssembly |
 
-The package is pure Flutter widgets with no platform-specific code, so it may work on the untested platforms, but only iOS and Android are tested.
+Tested on Android, iOS, Linux and the web (JavaScript and WebAssembly builds, in Chrome). The package is pure Flutter widgets with no platform-specific code, so it may also work on macOS and Windows, but those aren't tested yet.
 
 
 ## Installation

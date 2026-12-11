@@ -69,7 +69,8 @@
   * Used null-aware collection elements (`?accessoryWidget`) to satisfy the `use_null_aware_elements` lint
   * Example app: updated the Android toolchain to Gradle 9.5.0, Android Gradle Plugin 9.3.3 and Kotlin 2.4.20, migrated to Built-in Kotlin, raised its minimums to Java 17 and iOS 15.0 (matching Flutter 3.50's templates), and bumped `shared_preferences` to `^2.5.6`
   * Example app (iOS): applied Flutter 3.50's Swift Package Manager and UIScene lifecycle migrations, and removed CocoaPods (all plugins now come via Swift Package Manager; CocoaPods trunk is read-only)
-  * README: added a Requirements section
+  * Example app: added Linux, macOS, Windows and web runners, and fixed a blank screen on the web (it used `dart:io`'s `Platform.isIOS`, which throws there; it now uses `defaultTargetPlatform`)
+  * README: added a Requirements section, and marked Linux and the web (JavaScript and WebAssembly) as tested
 
 ### Additions:
 
