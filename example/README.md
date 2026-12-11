@@ -10,4 +10,6 @@ An example Flutter project to showcase the `gizmos_settings_screen` package.
 - iOS: 15.0 or later
 - Linux, macOS, Windows and web runners are included too, for example `flutter run -d linux` or `flutter run -d chrome`.
 
+The example starts in the Cupertino look on iOS and macOS, and in the Material look everywhere else; the "Switch to …" buttons at the top change the look and switch between light and dark.
+
 The Android app has `dev` and `prod` flavors, so pass one when running it, for example `flutter run --flavor dev`.

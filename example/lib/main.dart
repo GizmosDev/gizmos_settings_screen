@@ -15,8 +15,12 @@ import 'package:gizmos_settings_screen/gizmos_settings_screen.dart';
 import 'dog_type.dart';
 import 'main_view.dart';
 
+// Start in the Cupertino look on Apple platforms and Material elsewhere; the in-app button switches between them.
 // defaultTargetPlatform, unlike dart:io's Platform, also works on the web.
-bool useMaterial = defaultTargetPlatform != TargetPlatform.iOS;
+bool useMaterial = switch (defaultTargetPlatform) {
+  TargetPlatform.iOS || TargetPlatform.macOS => false,
+  _ => true,
+};
 
 // Note: useDarkMode could be enhanced to query the system setting
 bool useDarkMode = false;
