@@ -304,22 +304,16 @@ class CupertinoSettingsSkin extends DefaultSkin {
   Widget keyline(BuildContext context, {Key? key, double indent = 0.0, Map<String, dynamic>? extraInfo}) {
     if (!showKeylines(context)) return SizedBox.shrink();
 
-    var mediaQuery = MediaQuery.of(context);
-    var contextWidth = mediaQuery.size.width;
-
-    var keyline = Container(
-      width: contextWidth - indent,
-      height: keylineThickness(context, extraInfo: extraInfo),
-      color: keylineColor(context, extraInfo: extraInfo),
-      child: SizedBox.shrink(),
-    );
-
-    return Row(
+    // Padding + an unsized Container fills the width this keyline is actually given, not the whole screen, so it can't
+    // overflow a narrower parent (e.g. a horizontal safe-area inset) or go negative when the first frame reports a width
+    // of 0. It also supports intrinsic sizing, which SettingsSection needs (it wraps its cells in an IntrinsicHeight).
+    return Padding(
       key: key,
-      mainAxisAlignment: MainAxisAlignment.end,
-      mainAxisSize: MainAxisSize.max,
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [keyline],
+      padding: EdgeInsetsDirectional.only(start: indent),
+      child: Container(
+        height: keylineThickness(context, extraInfo: extraInfo),
+        color: keylineColor(context, extraInfo: extraInfo),
+      ),
     );
   }
 
