@@ -6,8 +6,7 @@
 //  Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 //
 
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,7 +15,8 @@ import 'package:gizmos_settings_screen/gizmos_settings_screen.dart';
 import 'dog_type.dart';
 import 'main_view.dart';
 
-bool useMaterial = !Platform.isIOS;
+// defaultTargetPlatform, unlike dart:io's Platform, also works on the web.
+bool useMaterial = defaultTargetPlatform != TargetPlatform.iOS;
 
 // Note: useDarkMode could be enhanced to query the system setting
 bool useDarkMode = false;
