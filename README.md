@@ -31,9 +31,20 @@ This package doesn't depend on any specific package for settings storage. In fac
 | [`material_ui`](https://pub.dev/packages/material_ui) | `^1.11.1` |
 | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) | `^1.1.7` |
 
-Supported platforms: iOS and Android. The package is pure Flutter widgets with no platform-specific code, so it may work on other Flutter platforms, but only iOS and Android are tested.
-
 To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20 (Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example targets iOS 15.0 or later.
+
+### Supported platforms
+
+| Platform | Supported |
+|---|---|
+| Android | ✅ |
+| iOS | ✅ |
+| Linux | ❔ Untested |
+| macOS | ❔ Untested |
+| Windows | ❔ Untested |
+| Web | ❔ Untested |
+
+The package is pure Flutter widgets with no platform-specific code, so it may work on the untested platforms, but only iOS and Android are tested.
 
 
 ## Installation
