@@ -155,7 +155,7 @@ Please see the example app in this package for a full example.
 
 ## Notes
 
-* This is my second Flutter package, and I'm still learning the Flutter way of doing things so a lot of this package may change. Specifically, the next version will make use of `ThemeData` etc in the skins, so you won't have to set specific colours for your app twice.
+* The next version will make use of `ThemeData` etc in the skins, so you won't have to set specific colours for your app twice.
 
 Please send me suggestions/bug fixes.
    
