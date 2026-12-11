@@ -37,14 +37,14 @@ subprojects {
     afterEvaluate {
         // check if android block is available
         if (it.hasProperty('android')) {
-            def manifest = new XmlSlurper().parse(file(it.android.sourceSets.main.manifest.srcFile))
+            def manifest = new groovy.xml.XmlSlurper().parse(file(it.android.sourceSets.main.manifest.srcFile))
             def packageName = manifest.@package.text()
             println("Modifying ${packageName}")
             if (it.android.namespace == null) {
                 android.namespace = packageName
             }
 
-            def javaVersion = JavaVersion.VERSION_11
+            def javaVersion = JavaVersion.VERSION_17
             android {
                 compileSdkVersion androidCompileSdkVersion.toInteger()
                 defaultConfig {
@@ -57,8 +57,8 @@ subprojects {
                     targetCompatibility javaVersion
                 }
                 tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
-                    kotlinOptions {
-                        jvmTarget = javaVersion.toString()
+                    compilerOptions {
+                        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.fromTarget(javaVersion.toString())
                     }
                 }
             }

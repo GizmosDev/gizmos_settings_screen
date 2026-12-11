@@ -25,7 +25,7 @@ dependencies:
   cupertino_ui: ^1.1.7
 
   # Using `shared_preferences` for this example.
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.6
 
   # Load our local `gizmos_settings_screen` package.
   gizmos_settings_screen:

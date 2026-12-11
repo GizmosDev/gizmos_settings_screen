@@ -1,6 +1,5 @@
 plugins {
     id "com.android.application"
-    id "kotlin-android"
     id "dev.flutter.flutter-gradle-plugin"
 
     // START: FlutterFire Configuration
@@ -68,14 +67,10 @@ android {
     compileSdkVersion androidCompileSdkVersion.toInteger()
     ndkVersion = androidNdkVersion
 
-    def javaVersion = JavaVersion.VERSION_11
+    def javaVersion = JavaVersion.VERSION_17
     compileOptions {
         sourceCompatibility javaVersion
         targetCompatibility javaVersion
-    }
-
-    kotlinOptions {
-        jvmTarget = javaVersion.toString()
     }
 
     sourceSets {
@@ -129,6 +124,12 @@ android {
             dimension "environment"
             applicationId androidApplicationId
         }
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17
     }
 }
 
