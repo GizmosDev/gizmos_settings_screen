@@ -37,6 +37,10 @@ analyzer:
     - lib/l10n/generated/**
     - android/**
     - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
   errors:
     todo: ignore
 
