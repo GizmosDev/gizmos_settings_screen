@@ -6,6 +6,7 @@
 
 ![badge-platforms][]
 [![badge-language]][dart.dev]
+[![badge-flutter]][flutter.dev]
 [![badge-license]][license]
 
 [![badge-sponsors]][cerebral-gardens]
@@ -21,13 +22,27 @@ A Flutter package for displaying settings screens (or similar screens). I built 
 This package doesn't depend on any specific package for settings storage. In fact, `gizmos_settings_screen` can be used for any type of general purpose cell based list, it's just that settings is the most obvious use case. The example application included uses [`shared_preferences`](https://pub.dev/packages/shared_preferences), but I've also used [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) in production apps.
 
 
+## Requirements
+
+| | Minimum |
+|---|---|
+| Dart SDK | `>=3.14.0 <4.0.0` |
+| Flutter | `>=3.50.0` |
+| [`material_ui`](https://pub.dev/packages/material_ui) | `^1.11.1` |
+| [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) | `^1.1.7` |
+
+Supported platforms: iOS and Android. The package is pure Flutter widgets with no platform-specific code, so it may work on other Flutter platforms, but only iOS and Android are tested.
+
+To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20 (Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example targets iOS 15.0 or later.
+
+
 ## Installation
 
 To use this package, add `gizmos_settings_screen` as a [dependency in your pubspec.yaml file](https://flutter.dev/docs/development/packages-and-plugins/using-packages#adding-a-package-dependency-to-an-app).
 
 ```yaml
 dependencies:
-  gizmos_settings_screen: any
+  gizmos_settings_screen: ^0.6.0
 ```
 
 ### Flutter 3.50 / `material_ui` migration (0.6.0+)
@@ -148,6 +163,7 @@ Please send me suggestions/bug fixes.
 [gizmosdev-logo]: https://gizmos.dev/images/GizmosDevLogo_32@2x.png
 
 [dart.dev]: https://dart.dev
+[flutter.dev]: https://flutter.dev
 [cerebral-gardens]: https://www.cerebralgardens.com/
 [cerebral-gardens-apps]: https://www.cerebralgardens.com/apps/
 
@@ -159,7 +175,8 @@ Please send me suggestions/bug fixes.
 [github-gizmosdev]: https://github.com/GizmosDev
 [twitter-gizmosdev]: https://twitter.com/gizmosdev
 
-[badge-language]: https://img.shields.io/badge/Dart-%3E2.7.x-orange.svg?style=flat
+[badge-language]: https://img.shields.io/badge/Dart-%E2%89%A53.14.0-orange.svg?style=flat
+[badge-flutter]: https://img.shields.io/badge/Flutter-%E2%89%A53.50.0-02569B.svg?style=flat
 [badge-platforms]: https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-lightgray.svg?style=flat
 [badge-license]: https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat
 

@@ -63,8 +63,13 @@
 ### Notes:
   * [Breaking] Migrated to Flutter 3.50: replaced the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports with [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Apps using this package must migrate to `material_ui`/`cupertino_ui` at the same time, since their `ThemeData`, `Theme` and widgets are different types from `flutter/material`'s.
   * Added `material_ui: ^1.11.1` and `cupertino_ui: ^1.1.7` dependencies
-  * Bumped requirements: sdk `>=3.14.0 <4.0.0`, flutter `>=3.50.0`
+  * [Breaking] Raised the minimum requirements: Dart sdk `>=3.14.0 <4.0.0`, Flutter `>=3.50.0`
   * Replaced the deprecated `Switch.activeColor` with `activeThumbColor`
+  * Fixed the skins' `keyline()`: it now sizes itself from its parent's width instead of the screen width, so it no longer overflows on devices with a horizontal safe-area inset, and it can't go negative (`BoxConstraints has a negative minimum width`) when the first frame reports a width of 0 (seen on Flutter 3.50 Android). Added regression tests.
+  * Used null-aware collection elements (`?accessoryWidget`) to satisfy the `use_null_aware_elements` lint
+  * Example app: updated the Android toolchain to Gradle 9.5.0, Android Gradle Plugin 9.3.3 and Kotlin 2.4.20, migrated to Built-in Kotlin, raised its minimums to Java 17 and iOS 15.0 (matching Flutter 3.50's templates), and bumped `shared_preferences` to `^2.5.6`
+  * Example app (iOS): applied Flutter 3.50's Swift Package Manager and UIScene lifecycle migrations, and removed CocoaPods (all plugins now come via Swift Package Manager; CocoaPods trunk is read-only)
+  * README: added a Requirements section
 
 ### Additions:
 
