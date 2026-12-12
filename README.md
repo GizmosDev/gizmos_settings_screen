@@ -17,7 +17,7 @@
 [![badge-twitter]][twitter-davewoodx]
 [![badge-twitter-gizmosdev]][twitter-gizmosdev]
 
-A Flutter package for displaying settings screens (or similar screens). I built this after finding it near impossible to customize the look and feel of the other popular settings screen packages. This package takes a different approach and separates the functionality from the UI customization. This lets you create custom skins to better fit into your existing app. There are several skin prototypes included for Cupertino (light and dark modes), and Material (light and dark modes). In most cases, you can just subclass those, alter your colours and move on to the rest of your app.
+A Flutter package for displaying settings screens (or similar screens). I built this after finding it near impossible to customize the look and feel of the other popular settings screen packages. This package takes a different approach and separates the functionality from the UI customization. This lets you create custom skins to better fit into your existing app. There are skins included for Cupertino and Material, and they take their colours from your app's theme, light or dark, so the settings screen matches your app without you setting any colours. In most cases, you can just pick one and move on to the rest of your app, or subclass one to adjust it.
 
 This package doesn't depend on any specific package for settings storage. In fact, `gizmos_settings_screen` can be used for any type of general purpose cell based list, it's just that settings is the most obvious use case. The example application included uses [`shared_preferences`](https://pub.dev/packages/shared_preferences), but I've also used [`flutter_secure_storage`](https://pub.dev/packages/flutter_secure_storage) in production apps.
 
@@ -72,6 +72,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 ```
 
+0.6.0 also changes the skins: they now take their colours from your app's theme (see [Theming](#theming)), so your settings screen will pick up your app's colours. If you subclassed a skin:
+
+* `primaryColor` now takes a `BuildContext`: `primaryColor(context, widgetStates: widgetStates)`.
+* To keep fixed colours, override the colour methods you need, or override `colorScheme(context)` to supply a whole scheme.
+* `MaterialDarkSettingsSkin` and `CupertinoDarkSettingsSkin` no longer have their own colour overrides; they force the dark variant of the theme's colours. With a dark theme, the plain skins are dark already.
+
 Apps that need to stay on `package:flutter/material.dart` should keep using `gizmos_settings_screen: ^0.5.0`.
 
 
@@ -85,6 +91,26 @@ import 'package:gizmos_settings_screen/gizmos_settings_screen.dart';
 ## Usage
 
 Check the included example app for full details. For basic usage, you need to instantiate a `SkinDelegate` using one of the supplied skins, or by create your own subclass of one of the supplied skins. Then customize a `SettingsScreen` by attaching one of more `SettingsSections` configured with one or more `SettingsCell` subclasses. Included subclasses include `DetailsSettingsCell`, `SwitchSettingsCell`, `SliderSettingsCell` and `ButtonSettingsCell`. These will cover most of your basic needs, but it's trivial to create additional subclasses to handle specific options for your app.
+
+
+## Theming
+
+The skins take their colours from your app's theme, so you set your colours once, in your `ThemeData`:
+
+* `MaterialSettingsSkin` (and `DefaultSkin`) use your theme's `colorScheme`: surfaces, text, the app header, switches, sliders, separators and the button colours all come from it.
+* `CupertinoSettingsSkin` uses the iOS system colours (the ones iOS's own Settings app uses), in their light or dark variants to match your theme's brightness. Its tint is your `CupertinoTheme`'s `primaryColor`, or in a `MaterialApp`, `cupertinoOverrideTheme`'s `primaryColor`, or else your `colorScheme.primary`.
+
+Light and dark mode come from your theme too, so one skin covers both: set `theme`, `darkTheme` and `themeMode` on your `MaterialApp`.
+
+```dart
+MaterialApp(
+  theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
+  darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: Brightness.dark)),
+  home: SettingsSkin(delegate: MaterialSettingsSkin(), child: SettingsScreen(sections: sections)),
+);
+```
+
+`MaterialDarkSettingsSkin` and `CupertinoDarkSettingsSkin` are only needed to show a dark settings screen in an app that is otherwise light. To give the settings screen colours of its own, subclass a skin and override `colorScheme(context)` (Material) or `brightness(context)` (Cupertino), or any individual colour method.
 
 
 ## Screenshots
@@ -231,8 +257,6 @@ dart fix --apply .
 
 
 ## Notes
-
-* The next version will make use of `ThemeData` etc in the skins, so you won't have to set specific colours for your app twice.
 
 Please send me suggestions/bug fixes.
    
