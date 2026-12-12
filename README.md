@@ -188,7 +188,7 @@ Please send me suggestions/bug fixes.
 
 [badge-language]: https://img.shields.io/badge/Dart-%E2%89%A53.14.0-orange.svg?style=flat
 [badge-flutter]: https://img.shields.io/badge/Flutter-%E2%89%A53.50.0-02569B.svg?style=flat
-[badge-platforms]: https://img.shields.io/badge/Platforms-iOS%20%7C%20Android-lightgray.svg?style=flat
+[badge-platforms]: https://img.shields.io/badge/Platforms-Android%20%7C%20iOS%20%7C%20Linux%20%7C%20macOS%20%7C%20Windows%20%7C%20Web-lightgray.svg?style=flat
 [badge-license]: https://img.shields.io/badge/License-BSD%203--Clause-blue.svg?style=flat
 
 [badge-githubsponsors]: https://img.shields.io/badge/GitHub-DaveWoodCom-blue.svg?style=flat
