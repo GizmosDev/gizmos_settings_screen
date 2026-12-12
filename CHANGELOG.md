@@ -1,4 +1,3 @@
-
 ## 0.0.1-alpha.1 - 2021/01/25
 
 * Initial pre-release
@@ -38,9 +37,11 @@
 
 ## 0.4.0 - 2025/05/30
 
+### Breaking Changes:
+  * Changed enum members to be lowerCamelCase (see: https://dart.dev/tools/linter-rules/constant_identifier_names)
+
 ### Notes:
   * Static analyis updates/clean up
-  * [Breaking] Changed enum members to be lowerCamelCase (see: https://dart.dev/tools/linter-rules/constant_identifier_names)
 
 ### Additions:
 
@@ -60,10 +61,12 @@
 
 ## 0.6.0 - 2026/12/12
 
+### Breaking Changes:
+  * Migrated to Flutter 3.50: replaced the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports with [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Apps using this package must migrate to `material_ui`/`cupertino_ui` at the same time, since their `ThemeData`, `Theme` and widgets are different types from `flutter/material`'s.
+  * Raised the minimum requirements: Dart sdk `>=3.14.0 <4.0.0`, Flutter `>=3.50.0`
+
 ### Notes:
-  * [Breaking] Migrated to Flutter 3.50: replaced the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports with [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Apps using this package must migrate to `material_ui`/`cupertino_ui` at the same time, since their `ThemeData`, `Theme` and widgets are different types from `flutter/material`'s.
   * Added `material_ui: ^1.11.1` and `cupertino_ui: ^1.1.7` dependencies
-  * [Breaking] Raised the minimum requirements: Dart sdk `>=3.14.0 <4.0.0`, Flutter `>=3.50.0`
   * Replaced the deprecated `Switch.activeColor` with `activeThumbColor`
   * Fixed the skins' `keyline()`: it now sizes itself from its parent's width instead of the screen width, so it no longer overflows on devices with a horizontal safe-area inset, and it can't go negative (`BoxConstraints has a negative minimum width`) when the first frame reports a width of 0 (seen on Flutter 3.50 Android). Added regression tests.
   * Used null-aware collection elements (`?accessoryWidget`) to satisfy the `use_null_aware_elements` lint
