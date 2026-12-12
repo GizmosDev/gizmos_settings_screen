@@ -1,4 +1,4 @@
-# gizmos\_settings\_screen
+# gizmos_settings_screen
 
 [![badge-pubdev]][pub.dev]
 [![badge-repo]][repo]
@@ -31,7 +31,9 @@ This package doesn't depend on any specific package for settings storage. In fac
 | [`material_ui`](https://pub.dev/packages/material_ui) | `^1.11.1` |
 | [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) | `^1.1.7` |
 
-To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20 (Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example targets iOS 15.0 or later.
+To build the included example app on Android you need Gradle 9.5.0, Android Gradle Plugin 9.3.3, Kotlin 2.4.20
+(Built-in Kotlin) and JDK 17 or later. The app targets Android SDK 36, with a minimum of SDK 29. On iOS the example
+targets iOS 15.0 or later, and on macOS 12.0 or later.
 
 ### Supported platforms
 
@@ -42,9 +44,9 @@ To build the included example app on Android you need Gradle 9.5.0, Android Grad
 | Linux | ✅ |
 | macOS | ✅ |
 | Windows | ✅ |
-| Web | ✅ JavaScript and WebAssembly |
+| Web | ✅ |
 
-Tested on every Flutter platform: Android, iOS, Linux, macOS, Windows and the web (JavaScript and WebAssembly builds, in Chrome). The package is pure Flutter widgets with no platform-specific code.
+Tested on every platform: the example app built and run with Flutter 3.50 on Android, iOS, Linux, macOS, Windows and the web (JavaScript and WebAssembly).
 
 
 ## Installation
@@ -56,9 +58,21 @@ dependencies:
   gizmos_settings_screen: ^0.6.0
 ```
 
-### Flutter 3.50 / `material_ui` migration (0.6.0+)
+## Migrating to 0.6.0 (Flutter 3.50)
 
 Starting with 0.6.0, this package requires Flutter 3.50 or later and uses [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) instead of the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart`. These are separate copies, not re-exports, so your app must migrate to `material_ui`/`cupertino_ui` at the same time. Otherwise the settings screen will read a different `Theme` from your app's, and its types won't match yours. If you set `localizationsDelegates`, use `material_ui`'s `GlobalMaterialLocalizations` and `cupertino_ui`'s `GlobalCupertinoLocalizations`.
+
+```dart
+// Before
+import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+
+// After
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+```
+
+Apps that need to stay on `package:flutter/material.dart` should keep using `gizmos_settings_screen: ^0.5.0`.
 
 
 ## Import the library
@@ -70,7 +84,7 @@ import 'package:gizmos_settings_screen/gizmos_settings_screen.dart';
 
 ## Usage
 
-Check the included example app for full details. For basic usage, you need to instantiate a `SkinDelegate` using one of the supplied skins, or by create your own subclass of one of the supplied skins. Then customize a `SettingsScreen` by attaching one of more `SettingsSections` configured with one or more `SettingsCell` subclasses. Included subclasses include `DetailsSettingCell`, `SwitchSettingsCell`, 'SliderSettingsCell` and `ButtonSettingsCell`. These will cover most of your basic needs, but it's trivial to create additional subclasses to handle specific options for your app.
+Check the included example app for full details. For basic usage, you need to instantiate a `SkinDelegate` using one of the supplied skins, or by create your own subclass of one of the supplied skins. Then customize a `SettingsScreen` by attaching one of more `SettingsSections` configured with one or more `SettingsCell` subclasses. Included subclasses include `DetailsSettingsCell`, `SwitchSettingsCell`, `SliderSettingsCell` and `ButtonSettingsCell`. These will cover most of your basic needs, but it's trivial to create additional subclasses to handle specific options for your app.
 
 
 ## Screenshots
@@ -84,7 +98,7 @@ Check the included example app for full details. For basic usage, you need to in
 
 ```dart
 // Select the default skin to use
-SettingsSkinDelegate skinDelegate = !Platform.isIOS ? MaterialSettingsSkin() : CupertinoSettingsSkin();
+SettingsSkinDelegate skinDelegate = defaultTargetPlatform == TargetPlatform.iOS ? CupertinoSettingsSkin() : MaterialSettingsSkin();
 
 // Return the configured SettingsScreen wrapped in a SettingsSkin with an assigned delegate
 return SettingsSkin(
@@ -119,7 +133,7 @@ return SettingsSkin(
 			},
 		  ),
 		  SliderSettingsCell(
-			title: 'Fractional option (i.e. Volume)',
+			title: 'Fractional option (e.g. Volume)',
 			subtitle: 'Uses a slider to adjust a double',
 			value: sampleDoubleSetting,
 			onChanged: (value) {
@@ -131,13 +145,13 @@ return SettingsSkin(
 		  DetailsSettingsCell(
 			title: 'Multiple choice option',
 			value: preferences.currentOption.description,
-			accessoryType: AccessoryType.Disclosure,
+			accessoryType: AccessoryType.disclosure,
 			onPressed: () async {
 			  // Your code goes here
 			},
 		  ),
 		  ButtonSettingsCell(
-			type: ButtonType.Normal,
+			type: ButtonType.normal,
 			title: 'Check for updates',
 			onPressed: () async {
 			  // Your code goes here
@@ -151,6 +165,69 @@ return SettingsSkin(
 ```
 
 Please see the example app in this package for a full example.
+
+
+## Check dependencies
+
+You can check for missing, under-promoted, over-promoted, and unused dependencies using the [`dependency_validator`](https://pub.dev/packages/dependency_validator) package. Install it once, globally:
+
+```shell
+dart pub global activate dependency_validator
+```
+
+Then run it from the package folder:
+
+```shell
+dart pub global run dependency_validator
+```
+
+You can upgrade dependencies with the following commands:
+
+```shell
+flutter pub upgrade
+flutter pub outdated
+flutter pub upgrade --major-versions
+```
+
+The steps required will depend on details provided by those commands.
+
+
+## Linting
+
+We use Dart's standard formatter with a line width of 160 characters, set by `page_width` in `analysis_options.yaml`. VS Code formats your Dart files automatically if you have format-on-save turned on. Otherwise, run this command, which picks up the line width from `analysis_options.yaml`:
+
+```shell
+dart format .
+```
+
+We also use [`yamllint`](https://github.com/adrienverge/yamllint) to keep our `.yaml` files neat and correct. Run the following command to view any issues with our `.yaml` files:
+
+```shell
+yamllint .
+```
+
+Our rules configuration is in the `.yamllint.yaml` file. If you run `yamllint` from a folder that doesn't have the configuration in it (or a link to it), you can specify to use our config file by executing `yamllint -c ../path/to/.yamllint.yaml`.
+
+## Analysis
+
+VS Code will display hints inline when the dart analyzer detects an issue with the code. You can manually run the analyzer to view all of the issues at once with the command:
+
+```shell
+flutter analyze
+```
+
+You can then fix the issues manually, or in most cases, use a built-in quick fix to correct the issue. Use the following command to see the issues that can be fixed automatically:
+
+```shell
+dart fix --dry-run .
+```
+
+And then run this command to apply those fixes if they look ok to you:
+
+```shell
+dart fix --apply .
+```
+
 
 
 ## Notes
