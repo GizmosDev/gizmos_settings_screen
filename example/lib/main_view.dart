@@ -114,7 +114,7 @@ class _MainViewState extends State<MainView> {
                 value: 'On',
                 leadingWidget: Icon(
                   Icons.fact_check,
-                  color: Colors.blue,
+                  color: skinDelegate.primaryColor(context),
                 ),
               ),
               DetailsSettingsCell(
@@ -141,7 +141,7 @@ class _MainViewState extends State<MainView> {
                   opacity: prefs.getDouble('sampleDoubleSetting') ?? defaultDoubleSetting,
                   child: Icon(
                     Icons.star,
-                    color: Colors.blue,
+                    color: skinDelegate.primaryColor(context),
                   ),
                 ),
                 onChanged: (value) async {
