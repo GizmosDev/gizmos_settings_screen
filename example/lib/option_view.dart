@@ -71,7 +71,10 @@ class _OptionViewState extends State<OptionView> {
         ),
         backgroundColor: skinDelegate.appHeaderBackgroundColor(context),
       ),
+      // Only the sides: the list runs to the bottom edge, and ListView pads its end by the bottom inset so the last row
+      // still scrolls clear of the home indicator.
       body: SafeArea(
+        bottom: false,
         child: settingsScreen,
       ),
       backgroundColor: skinDelegate.appBackgroundColor(context),
