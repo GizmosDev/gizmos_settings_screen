@@ -115,9 +115,9 @@ MaterialApp(
 
 ## Screenshots
 
-<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_ios_cupertino_light.png" alt="iOS Light Mode" width="320" height="693" />&nbsp;<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_ios_cupertino_dark.png" alt="iOS Dark Mode" width="320" height="693" />
+<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_ios_cupertino_light.png" alt="iOS Light Mode" width="320" height="696" />&nbsp;<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_ios_cupertino_dark.png" alt="iOS Dark Mode" width="320" height="696" />
 
-<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_android_material_light.png" alt="Android Light Mode" width="320" height="658" />&nbsp;<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_android_material_dark.png" alt="Android Dark Mode" width="320" height="658" />
+<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_android_material_light.png" alt="Android Light Mode" width="320" height="714" />&nbsp;<img src="https://github.com/GizmosDev/gizmos_settings_screen/raw/main/assets/screenshots/screenshot_android_material_dark.png" alt="Android Dark Mode" width="320" height="714" />
 
 
 ## Example
