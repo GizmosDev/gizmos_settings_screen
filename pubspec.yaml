@@ -10,6 +10,13 @@ issue_tracker: https://github.com/GizmosDev/gizmos_settings_screen/issues
 
 version: 0.6.0
 
+topics:
+  - settings
+  - widgets
+  - ui
+  - material
+  - cupertino
+
 environment:
   sdk: ">=3.14.0 <4.0.0"
   flutter: ">=3.50.0"
@@ -27,6 +34,3 @@ dev_dependencies:
 
   # Linting
   flutter_lints: ^6.0.0
-
-flutter:
-  generate: true
