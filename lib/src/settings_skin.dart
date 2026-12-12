@@ -47,7 +47,8 @@ abstract class SettingsSkinDelegate {
   // Customization Methods
   // - Colours
   // - - basic
-  Color primaryColor({Set<WidgetState>? widgetStates});
+  /// The skin's tint colour. The provided skins take it from the app's theme, which is why it needs a [BuildContext].
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates});
 
   // - - backgrounds
   Color appHeaderBackgroundColor(BuildContext context);

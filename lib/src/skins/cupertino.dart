@@ -13,7 +13,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../enums/button_type.dart';
 import '../enums/accessory_type.dart';
-import '../extensions/color.dart';
 import '../extensions/material_state.dart';
 import '../settings_section.dart';
 import '../skins/default.dart';
@@ -26,27 +25,54 @@ class CupertinoSettingsSkin extends DefaultSkin {
 
   // Customization Methods
   // - Colours
+  // These are the iOS system colours (the ones iOS's own Settings app uses), in their light or dark variant to match
+  // [brightness], which follows your app's theme. The tint comes from your theme too: a `CupertinoTheme`'s
+  // `primaryColor`, or in a `MaterialApp`, your `ThemeData`'s `cupertinoOverrideTheme` or else its `colorScheme.primary`.
+
+  /// Whether to use the light or dark variants of the iOS system colours. Defaults to the app's theme brightness.
+  Brightness brightness(BuildContext context) {
+    return CupertinoTheme.brightnessOf(context);
+  }
+
+  /// Picks the variant of [color] that matches [brightness] (and the platform's high-contrast setting). Colours that
+  /// aren't [CupertinoDynamicColor]s are returned unchanged.
+  Color resolveColor(BuildContext context, Color color) {
+    if (color is! CupertinoDynamicColor) return color;
+    var highContrast = MediaQuery.maybeHighContrastOf(context) ?? false;
+    if (brightness(context) == Brightness.dark) {
+      return highContrast ? color.darkHighContrastColor : color.darkColor;
+    }
+    return highContrast ? color.highContrastColor : color.color;
+  }
+
+  // An opaque version of iOS's navigation bar background.
+  static const CupertinoDynamicColor _navigationBarBackground = CupertinoDynamicColor.withBrightness(
+    color: Color(0xFFF9F9F9),
+    darkColor: Color(0xFF1D1D1D),
+  );
+
   // - - tints
   @override
-  Color primaryColor({Set<WidgetState>? widgetStates}) {
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates}) {
     widgetStates ??= <WidgetState>{};
-    return Colors.blue.withAlpha(widgetStates.isDisabled ? 100 : 255);
+    var primary = resolveColor(context, CupertinoTheme.of(context).primaryColor);
+    return widgetStates.isDisabled ? primary.withValues(alpha: DefaultSkin.disabledOpacity) : primary;
   }
 
   // - - backgrounds
   @override
   Color appHeaderBackgroundColor(BuildContext context) {
-    return HexColor.fromHex('#fbfbfd');
+    return resolveColor(context, _navigationBarBackground);
   }
 
   @override
   Color appBackgroundColor(BuildContext context) {
-    return HexColor.fromHex('#f2f2f6');
+    return resolveColor(context, CupertinoColors.systemGroupedBackground);
   }
 
   @override
   Color listBackgroundColor(BuildContext context) {
-    return HexColor.fromHex('#f2f2f6');
+    return resolveColor(context, CupertinoColors.systemGroupedBackground);
   }
 
   @override
@@ -64,28 +90,28 @@ class CupertinoSettingsSkin extends DefaultSkin {
     widgetStates ??= <WidgetState>{};
 
     if (widgetStates.isPressed) {
-      return HexColor.fromHex('#d1d1d6');
+      return resolveColor(context, CupertinoColors.systemGrey4);
     } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return primaryColor().withAlpha(50);
+      return primaryColor(context).withValues(alpha: 0.2);
     } else if (widgetStates.isSelected) {
-      return primaryColor().withAlpha(100);
+      return primaryColor(context).withValues(alpha: 0.4);
     } else if (widgetStates.isDisabled) {
-      return Colors.grey[200] ?? Colors.grey;
+      return resolveColor(context, CupertinoColors.tertiarySystemGroupedBackground);
     } else {
       // isNormal
-      return Colors.white;
+      return resolveColor(context, CupertinoColors.secondarySystemGroupedBackground);
     }
   }
 
   // - - text colours
   @override
   Color appHeaderTextColor(BuildContext context) {
-    return Colors.black;
+    return resolveColor(context, CupertinoColors.label);
   }
 
   @override
   Color headerTextColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return HexColor.fromHex('#828286');
+    return resolveColor(context, CupertinoColors.secondaryLabel);
   }
 
   @override
@@ -96,70 +122,70 @@ class CupertinoSettingsSkin extends DefaultSkin {
   @override
   Color titleTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
     widgetStates ??= <WidgetState>{};
-
-    if (widgetStates.isPressed) {
-      return Colors.grey[900] ?? Colors.grey;
-    } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(100);
-    } else if (widgetStates.isSelected) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(200);
-    } else if (widgetStates.isDisabled) {
-      return Colors.grey;
-    } else {
-      // isNormal
-      return (Colors.grey[900] ?? Colors.grey);
-    }
+    return resolveColor(context, widgetStates.isDisabled ? CupertinoColors.tertiaryLabel : CupertinoColors.label);
   }
 
   @override
   Color subtitleTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return titleTextColor(context, widgetStates: widgetStates, extraInfo: extraInfo);
+    widgetStates ??= <WidgetState>{};
+    return resolveColor(context, widgetStates.isDisabled ? CupertinoColors.tertiaryLabel : CupertinoColors.secondaryLabel);
   }
 
   @override
   Color valueTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return HexColor.fromHex('#929295');
+    widgetStates ??= <WidgetState>{};
+    return resolveColor(context, widgetStates.isDisabled ? CupertinoColors.tertiaryLabel : CupertinoColors.secondaryLabel);
+  }
+
+  @override
+  Color buttonTextColor(BuildContext context, {ButtonType type = ButtonType.normal, Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
+    switch (type) {
+      case ButtonType.normal:
+        return primaryColor(context);
+      case ButtonType.destructive:
+        return resolveColor(context, CupertinoColors.systemRed);
+      case ButtonType.cancel:
+        return resolveColor(context, CupertinoColors.secondaryLabel);
+      case ButtonType.custom:
+        return titleTextColor(context, extraInfo: extraInfo);
+    }
   }
 
   // - - Switch
   @override
   Color? switchActiveColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#ffffff').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(CupertinoColors.white, widgetStates);
   }
 
   @override
   Color? switchActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#35c759').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(resolveColor(context, CupertinoColors.systemGreen), widgetStates);
   }
 
   @override
   Color? switchInactiveThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#ffffff').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(CupertinoColors.white, widgetStates);
   }
 
   @override
   Color? switchInactiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#e9e9eb').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(resolveColor(context, CupertinoColors.secondarySystemFill), widgetStates);
   }
 
   // - - Slider
   Color? sliderActiveColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return primaryColor(widgetStates: widgetStates);
+    return primaryColor(context, widgetStates: widgetStates);
   }
 
   @override
   Color? sliderThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return Colors.white;
+    return CupertinoColors.white;
   }
 
   // - - misc
   @override
   Color keylineColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return showKeylines(context) ? HexColor.fromHex('#e2e2e5') : Colors.transparent;
+    return showKeylines(context) ? resolveColor(context, CupertinoColors.separator) : Colors.transparent;
   }
 
   @override
@@ -173,17 +199,21 @@ class CupertinoSettingsSkin extends DefaultSkin {
 
     switch (accessoryType) {
       case AccessoryType.check:
-        return primaryColor(widgetStates: widgetStates);
+        return primaryColor(context, widgetStates: widgetStates);
 
       case AccessoryType.disclosure:
-        return widgetStates.isPressed ? HexColor.fromHex('#a4a4aa') : HexColor.fromHex('#c4c4c7');
+        return resolveColor(context, widgetStates.isPressed ? CupertinoColors.secondaryLabel : CupertinoColors.tertiaryLabel);
 
       case AccessoryType.custom:
-        return primaryColor(widgetStates: widgetStates);
+        return primaryColor(context, widgetStates: widgetStates);
 
       case AccessoryType.none:
         return Colors.transparent;
     }
+  }
+
+  Color _fadeIfDisabled(Color color, Set<WidgetState>? widgetStates) {
+    return (widgetStates ?? <WidgetState>{}).isDisabled ? color.withValues(alpha: DefaultSkin.disabledOpacity) : color;
   }
 
   // Text Styles
@@ -771,23 +801,10 @@ class CupertinoSettingsSkin extends DefaultSkin {
 
     var titleTextStyle = this.titleTextStyle(context, widgetStates: widgetStates, extraInfo: extraInfo);
     var subtitleTextStyle = this.subtitleTextStyle(context, widgetStates: widgetStates, extraInfo: extraInfo);
-    var textColor = Colors.transparent;
-    switch (type) {
-      case ButtonType.normal:
-        textColor = primaryColor();
-        break;
-      case ButtonType.destructive:
-        textColor = Colors.red;
-        break;
-      case ButtonType.cancel:
-        textColor = Colors.grey;
-        break;
-      case ButtonType.custom:
-        break;
-    }
+    var textColor = buttonTextColor(context, type: type, widgetStates: widgetStates, extraInfo: extraInfo);
 
     if (widgetStates.isDisabled) {
-      titleTextStyle = titleTextStyle.copyWith(color: textColor.withAlpha(100));
+      titleTextStyle = titleTextStyle.copyWith(color: textColor.withValues(alpha: DefaultSkin.disabledOpacity));
     } else {
       titleTextStyle = titleTextStyle.copyWith(color: textColor);
     }

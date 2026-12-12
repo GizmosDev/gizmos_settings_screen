@@ -12,7 +12,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../enums/button_type.dart';
 import '../enums/accessory_type.dart';
-import '../extensions/color.dart';
 import '../extensions/material_state.dart';
 import '../settings_section.dart';
 import '../settings_skin.dart';
@@ -25,27 +24,40 @@ class DefaultSkin extends SettingsSkinDelegate {
 
   // Customization Methods
   // - Colours
+  // These all come from [colorScheme], which is your app's `Theme.of(context).colorScheme` unless you override it, so the
+  // settings screen follows your app's `ThemeData` (light or dark) without you setting colours twice.
+
+  /// The opacity Material uses for disabled content.
+  static const double disabledOpacity = 0.38;
+
+  /// The colour scheme the colours below are taken from. Defaults to the app's theme. Override it to give the settings
+  /// screen a different scheme from the rest of your app.
+  ColorScheme colorScheme(BuildContext context) {
+    return Theme.of(context).colorScheme;
+  }
+
   // - - tints
   @override
-  Color primaryColor({Set<WidgetState>? widgetStates}) {
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates}) {
     widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#1871e3').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    var primary = colorScheme(context).primary;
+    return widgetStates.isDisabled ? primary.withValues(alpha: disabledOpacity) : primary;
   }
 
   // - - backgrounds
   @override
   Color appHeaderBackgroundColor(BuildContext context) {
-    return primaryColor();
+    return colorScheme(context).surfaceContainer;
   }
 
   @override
   Color appBackgroundColor(BuildContext context) {
-    return Colors.white;
+    return colorScheme(context).surface;
   }
 
   @override
   Color listBackgroundColor(BuildContext context) {
-    return Colors.white;
+    return colorScheme(context).surface;
   }
 
   @override
@@ -61,167 +73,163 @@ class DefaultSkin extends SettingsSkinDelegate {
   @override
   Color cellBackgroundColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
     widgetStates ??= <WidgetState>{};
+    var scheme = colorScheme(context);
 
     if (widgetStates.isPressed) {
-      return HexColor.fromHex('#d1d1d6');
+      return Color.alphaBlend(scheme.onSurface.withValues(alpha: 0.12), scheme.surface);
     } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return primaryColor().withAlpha(50);
+      return Color.alphaBlend(scheme.primary.withValues(alpha: 0.08), scheme.surface);
     } else if (widgetStates.isSelected) {
-      return primaryColor().withAlpha(100);
+      return scheme.secondaryContainer;
     } else if (widgetStates.isDisabled) {
-      return Colors.grey[200] ?? Colors.grey;
+      return scheme.surfaceContainerHighest;
     } else {
       // isNormal
-      return Colors.white;
+      return scheme.surface;
     }
   }
 
   // - - text colours
   Color appHeaderTextColor(BuildContext context) {
-    return Colors.white;
+    return colorScheme(context).onSurface;
   }
 
   Color headerTextColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return Colors.black;
+    return colorScheme(context).primary;
   }
 
   Color footerTextColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return headerTextColor(context);
+    return colorScheme(context).onSurfaceVariant;
   }
 
   Color titleTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
     widgetStates ??= <WidgetState>{};
+    var scheme = colorScheme(context);
 
-    if (widgetStates.isPressed) {
-      return Colors.grey[900] ?? Colors.grey;
-    } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(100);
+    if (widgetStates.isDisabled) {
+      return scheme.onSurface.withValues(alpha: disabledOpacity);
     } else if (widgetStates.isSelected) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(200);
-    } else if (widgetStates.isDisabled) {
-      return Colors.grey;
+      return scheme.onSecondaryContainer;
     } else {
-      // isNormal
-      return HexColor.fromHex('#2d2d2d');
+      return scheme.onSurface;
     }
   }
 
   Color subtitleTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
     widgetStates ??= <WidgetState>{};
+    var scheme = colorScheme(context);
 
-    if (widgetStates.isPressed) {
-      return Colors.grey[900] ?? Colors.grey;
-    } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(100);
+    if (widgetStates.isDisabled) {
+      return scheme.onSurface.withValues(alpha: disabledOpacity);
     } else if (widgetStates.isSelected) {
-      return (Colors.grey[900] ?? Colors.grey).withAlpha(200);
-    } else if (widgetStates.isDisabled) {
-      return Colors.grey;
+      return scheme.onSecondaryContainer;
     } else {
-      // isNormal
-      return HexColor.fromHex('#7a7a7a');
+      return scheme.onSurfaceVariant;
     }
   }
 
   Color valueTextColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return HexColor.fromHex('#929295');
+    widgetStates ??= <WidgetState>{};
+    var scheme = colorScheme(context);
+    return widgetStates.isDisabled ? scheme.onSurface.withValues(alpha: disabledOpacity) : scheme.onSurfaceVariant;
+  }
+
+  /// The text colour of a [ButtonSettingsCell], by its [ButtonType]. The cell fades it when it's disabled.
+  Color buttonTextColor(BuildContext context, {ButtonType type = ButtonType.normal, Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
+    switch (type) {
+      case ButtonType.normal:
+        return colorScheme(context).primary;
+      case ButtonType.destructive:
+        return colorScheme(context).error;
+      case ButtonType.cancel:
+        return colorScheme(context).onSurfaceVariant;
+      case ButtonType.custom:
+        return titleTextColor(context, extraInfo: extraInfo);
+    }
   }
 
   // - - Switch
   Color? switchActiveColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#1871e3').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(colorScheme(context).onPrimary, widgetStates);
   }
 
   Color? switchActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#c4dbf9').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(colorScheme(context).primary, widgetStates);
   }
 
   Color? switchInactiveThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#ececec').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(colorScheme(context).outline, widgetStates);
   }
 
   Color? switchInactiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    widgetStates ??= <WidgetState>{};
-    return HexColor.fromHex('#bdbdbd').withAlpha(widgetStates.isDisabled ? 100 : 255);
+    return _fadeIfDisabled(colorScheme(context).surfaceContainerHighest, widgetStates);
   }
 
   Color? switchFocusColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return switchActiveColor(context, widgetStates: widgetStates, extraInfo: extraInfo)?.withAlpha(50);
+    return colorScheme(context).primary.withValues(alpha: 0.12);
   }
 
   Color? switchHoverColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return switchActiveColor(context, widgetStates: widgetStates, extraInfo: extraInfo)?.withAlpha(50);
+    return colorScheme(context).primary.withValues(alpha: 0.08);
   }
 
   // - - Slider
   Color? sliderActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return primaryColor();
+    return colorScheme(context).primary;
   }
 
   Color? sliderInactiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return primaryColor().withAlpha(100);
+    return colorScheme(context).secondaryContainer;
   }
 
   Color? sliderDisabledActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.disabledActiveTrackColor;
+    return colorScheme(context).onSurface.withValues(alpha: disabledOpacity);
   }
 
   Color? sliderDisabledInactiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.disabledInactiveTrackColor;
+    return colorScheme(context).onSurface.withValues(alpha: 0.12);
   }
 
   Color? sliderActiveTickMarkColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.activeTickMarkColor;
+    return colorScheme(context).onPrimary.withValues(alpha: disabledOpacity);
   }
 
   Color? sliderInactiveTickMarkColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.inactiveTickMarkColor;
+    return colorScheme(context).onSecondaryContainer.withValues(alpha: disabledOpacity);
   }
 
   Color? sliderDisabledActiveTickMarkColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.disabledActiveTickMarkColor;
+    return colorScheme(context).onSurface.withValues(alpha: disabledOpacity);
   }
 
   Color? sliderDisabledInactiveTickMarkColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.disabledInactiveTickMarkColor;
+    return colorScheme(context).onSurface.withValues(alpha: disabledOpacity);
   }
 
   Color? sliderThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return primaryColor();
+    return colorScheme(context).primary;
   }
 
   Color? sliderOverlappingShapeStrokeColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.overlappingShapeStrokeColor;
+    return colorScheme(context).surface;
   }
 
   Color? sliderDisabledThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.disabledThumbColor;
+    var scheme = colorScheme(context);
+    return Color.alphaBlend(scheme.onSurface.withValues(alpha: disabledOpacity), scheme.surface);
   }
 
   Color? sliderOverlayColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.overlayColor;
+    return colorScheme(context).primary.withValues(alpha: 0.12);
   }
 
   Color? sliderValueIndicatorColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    var slideThemeData = SliderTheme.of(context);
-    return slideThemeData.valueIndicatorColor;
+    return colorScheme(context).primary;
   }
 
   // - - misc
   Color keylineColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return showKeylines(context) ? HexColor.fromHex('#e2e2e5') : Colors.transparent;
+    return showKeylines(context) ? colorScheme(context).outlineVariant : Colors.transparent;
   }
 
   Color accessoryColor(
@@ -234,17 +242,21 @@ class DefaultSkin extends SettingsSkinDelegate {
 
     switch (accessoryType) {
       case AccessoryType.check:
-        return primaryColor(widgetStates: widgetStates);
+        return primaryColor(context, widgetStates: widgetStates);
 
       case AccessoryType.disclosure:
-        return widgetStates.isPressed ? HexColor.fromHex('#a4a4aa') : HexColor.fromHex('#c4c4c7');
+        return widgetStates.isPressed ? colorScheme(context).onSurface : colorScheme(context).onSurfaceVariant;
 
       case AccessoryType.custom:
-        return primaryColor(widgetStates: widgetStates);
+        return primaryColor(context, widgetStates: widgetStates);
 
       case AccessoryType.none:
         return Colors.transparent;
     }
+  }
+
+  Color _fadeIfDisabled(Color color, Set<WidgetState>? widgetStates) {
+    return (widgetStates ?? <WidgetState>{}).isDisabled ? color.withValues(alpha: disabledOpacity) : color;
   }
 
   // Slider
@@ -920,23 +932,10 @@ class DefaultSkin extends SettingsSkinDelegate {
 
     var titleTextStyle = this.titleTextStyle(context, widgetStates: widgetStates, extraInfo: extraInfo);
     var subtitleTextStyle = this.subtitleTextStyle(context, widgetStates: widgetStates, extraInfo: extraInfo);
-    var textColor = Colors.transparent;
-    switch (type) {
-      case ButtonType.normal:
-        textColor = primaryColor();
-        break;
-      case ButtonType.destructive:
-        textColor = Colors.red;
-        break;
-      case ButtonType.cancel:
-        textColor = Colors.grey;
-        break;
-      case ButtonType.custom:
-        break;
-    }
+    var textColor = buttonTextColor(context, type: type, widgetStates: widgetStates, extraInfo: extraInfo);
 
     if (widgetStates.isDisabled) {
-      titleTextStyle = titleTextStyle.copyWith(color: textColor.withAlpha(100));
+      titleTextStyle = titleTextStyle.copyWith(color: textColor.withValues(alpha: DefaultSkin.disabledOpacity));
     } else {
       titleTextStyle = titleTextStyle.copyWith(color: textColor);
     }
