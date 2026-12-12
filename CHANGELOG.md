@@ -72,6 +72,7 @@
   * Added `material_ui: ^1.11.1` and `cupertino_ui: ^1.1.7` dependencies
   * Added skin hooks for theming: `DefaultSkin.colorScheme(context)` (the scheme the Material colours come from), `CupertinoSettingsSkin.brightness(context)` and `resolveColor(context, color)`, and `buttonTextColor(context, type: …)` for `ButtonSettingsCell` text (destructive buttons now use the theme's error colour or iOS's system red)
   * Disabled content now uses Material's standard 38% opacity
+  * `CupertinoSettingsSkin` subtitles now use iOS's secondary label grey in a normal weight instead of a light one, so the smaller grey text stays readable
   * Removed the `MaterialSettingsSkin` colour methods that duplicated `DefaultSkin`'s
   * Replaced the deprecated `Switch.activeColor` with `activeThumbColor`
   * Fixed the skins' `keyline()`: it now sizes itself from its parent's width instead of the screen width, so it no longer overflows on devices with a horizontal safe-area inset, and it can't go negative (`BoxConstraints has a negative minimum width`) when the first frame reports a width of 0 (seen on Flutter 3.50 Android). Added regression tests.

@@ -262,7 +262,7 @@ class CupertinoSettingsSkin extends DefaultSkin {
       color: subtitleTextColor(context, widgetStates: widgetStates, extraInfo: extraInfo),
       fontFamily: 'Helvetica Neue',
       fontSize: 12,
-      fontWeight: FontWeight.w300,
+      fontWeight: FontWeight.w400,
     );
   }
 
