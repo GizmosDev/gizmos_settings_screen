@@ -71,6 +71,30 @@ void main() {
     });
   });
 
+  group('a subclass that overrides primaryColor keeps its colour everywhere the tint is used', () {
+    const brand = _brand;
+    for (final entry in <String, DefaultSkin Function()>{
+      'DefaultSkin': _BrandDefaultSkin.new,
+      'MaterialSettingsSkin': _BrandMaterialSkin.new,
+      'CupertinoSettingsSkin': _BrandCupertinoSkin.new,
+    }.entries) {
+      testWidgets(entry.key, (tester) async {
+        final context = await pumpTheme(tester, light);
+        final skin = entry.value();
+        expect(skin.buttonTextColor(context, type: ButtonType.normal), brand);
+        expect(skin.accessoryColor(context, accessoryType: AccessoryType.check), brand);
+        if (skin is! CupertinoSettingsSkin) {
+          expect(skin.headerTextColor(context), brand);
+          expect(skin.switchActiveTrackColor(context), brand);
+          expect(skin.sliderActiveTrackColor(context), brand);
+          expect(skin.sliderThumbColor(context), brand);
+        } else {
+          expect(skin.sliderActiveColor(context), brand);
+        }
+      });
+    }
+  });
+
   group('Cupertino skins follow the theme brightness and primary colour', () {
     for (final scheme in [light, dark]) {
       testWidgets('CupertinoSettingsSkin in ${scheme.brightness.name}', (tester) async {
@@ -147,4 +171,21 @@ void main() {
       }
     }
   });
+}
+
+const _brand = Color(0xFF8B4513);
+
+class _BrandDefaultSkin extends DefaultSkin {
+  @override
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates}) => _brand;
+}
+
+class _BrandMaterialSkin extends MaterialSettingsSkin {
+  @override
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates}) => _brand;
+}
+
+class _BrandCupertinoSkin extends CupertinoSettingsSkin {
+  @override
+  Color primaryColor(BuildContext context, {Set<WidgetState>? widgetStates}) => _brand;
 }

@@ -25,7 +25,8 @@ class DefaultSkin extends SettingsSkinDelegate {
   // Customization Methods
   // - Colours
   // These all come from [colorScheme], which is your app's `Theme.of(context).colorScheme` unless you override it, so the
-  // settings screen follows your app's `ThemeData` (light or dark) without you setting colours twice.
+  // settings screen follows your app's `ThemeData` (light or dark) without you setting colours twice. Everything tinted
+  // with the primary colour goes through [primaryColor], so overriding that one method recolours all of them.
 
   /// The opacity Material uses for disabled content.
   static const double disabledOpacity = 0.38;
@@ -78,7 +79,7 @@ class DefaultSkin extends SettingsSkinDelegate {
     if (widgetStates.isPressed) {
       return Color.alphaBlend(scheme.onSurface.withValues(alpha: 0.12), scheme.surface);
     } else if (widgetStates.isHovering || widgetStates.isFocused) {
-      return Color.alphaBlend(scheme.primary.withValues(alpha: 0.08), scheme.surface);
+      return Color.alphaBlend(primaryColor(context).withValues(alpha: 0.08), scheme.surface);
     } else if (widgetStates.isSelected) {
       return scheme.secondaryContainer;
     } else if (widgetStates.isDisabled) {
@@ -95,7 +96,7 @@ class DefaultSkin extends SettingsSkinDelegate {
   }
 
   Color headerTextColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary;
+    return primaryColor(context);
   }
 
   Color footerTextColor(BuildContext context, {Map<String, dynamic>? extraInfo}) {
@@ -138,7 +139,7 @@ class DefaultSkin extends SettingsSkinDelegate {
   Color buttonTextColor(BuildContext context, {ButtonType type = ButtonType.normal, Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
     switch (type) {
       case ButtonType.normal:
-        return colorScheme(context).primary;
+        return primaryColor(context);
       case ButtonType.destructive:
         return colorScheme(context).error;
       case ButtonType.cancel:
@@ -154,7 +155,7 @@ class DefaultSkin extends SettingsSkinDelegate {
   }
 
   Color? switchActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return _fadeIfDisabled(colorScheme(context).primary, widgetStates);
+    return _fadeIfDisabled(primaryColor(context), widgetStates);
   }
 
   Color? switchInactiveThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
@@ -166,16 +167,16 @@ class DefaultSkin extends SettingsSkinDelegate {
   }
 
   Color? switchFocusColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary.withValues(alpha: 0.12);
+    return primaryColor(context).withValues(alpha: 0.12);
   }
 
   Color? switchHoverColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary.withValues(alpha: 0.08);
+    return primaryColor(context).withValues(alpha: 0.08);
   }
 
   // - - Slider
   Color? sliderActiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary;
+    return primaryColor(context);
   }
 
   Color? sliderInactiveTrackColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
@@ -207,7 +208,7 @@ class DefaultSkin extends SettingsSkinDelegate {
   }
 
   Color? sliderThumbColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary;
+    return primaryColor(context);
   }
 
   Color? sliderOverlappingShapeStrokeColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
@@ -220,11 +221,11 @@ class DefaultSkin extends SettingsSkinDelegate {
   }
 
   Color? sliderOverlayColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary.withValues(alpha: 0.12);
+    return primaryColor(context).withValues(alpha: 0.12);
   }
 
   Color? sliderValueIndicatorColor(BuildContext context, {Set<WidgetState>? widgetStates, Map<String, dynamic>? extraInfo}) {
-    return colorScheme(context).primary;
+    return primaryColor(context);
   }
 
   // - - misc
