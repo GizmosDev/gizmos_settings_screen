@@ -1,7 +1,7 @@
 //
 //  gizmos_settings_screen_example
 //
-//  Copyright (c) 2021, Dave Wood.
+//  Copyright (c) 2021-2026, Dave Wood.
 //  All rights reserved.
 //  Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 //

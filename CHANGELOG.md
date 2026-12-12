@@ -58,7 +58,7 @@
 #### Extensions:
 
 
-## 0.6.0 - 2026/12/10
+## 0.6.0 - 2026/12/12
 
 ### Notes:
   * [Breaking] Migrated to Flutter 3.50: replaced the deprecated `package:flutter/material.dart` and `package:flutter/cupertino.dart` imports with [`material_ui`](https://pub.dev/packages/material_ui) and [`cupertino_ui`](https://pub.dev/packages/cupertino_ui). Apps using this package must migrate to `material_ui`/`cupertino_ui` at the same time, since their `ThemeData`, `Theme` and widgets are different types from `flutter/material`'s.
