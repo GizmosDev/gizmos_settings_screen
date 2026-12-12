@@ -174,7 +174,7 @@ class _MainViewState extends State<MainView> {
               DetailsSettingsCell(
                 title: 'A custom accessory',
                 accessoryType: AccessoryType.custom,
-                extraInfo: <String, dynamic>{'CustomAccessory': Icon(Icons.info_outline_rounded, color: skinDelegate.primaryColor())},
+                extraInfo: <String, dynamic>{'CustomAccessory': Icon(Icons.info_outline_rounded, color: skinDelegate.primaryColor(context))},
               ),
               ButtonSettingsCell(
                 type: ButtonType.normal,
@@ -231,7 +231,7 @@ class _MainViewState extends State<MainView> {
       appBar: AppBar(
         title: Text(widget.title, style: skinDelegate.appHeaderTextStyle(context)),
         iconTheme: IconThemeData(
-          color: skinDelegate.primaryColor(), //change your color here
+          color: skinDelegate.appHeaderTextColor(context),
         ),
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarBrightness: useDarkMode ? Brightness.dark : Brightness.light,

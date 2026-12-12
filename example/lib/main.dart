@@ -6,6 +6,7 @@
 //  Use of this source code is governed by a BSD-style license that can be found in the LICENSE file.
 //
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,35 +26,50 @@ bool useMaterial = switch (defaultTargetPlatform) {
 // Note: useDarkMode could be enhanced to query the system setting
 bool useDarkMode = false;
 
+// The app's theme mode. The skins follow the app's theme, so switching between light and dark is just a theme change.
+final ValueNotifier<ThemeMode> themeMode = ValueNotifier<ThemeMode>(ThemeMode.light);
+
 bool defaultSampleBooleanSetting = false;
 double defaultDoubleSetting = 0.5;
 double defaultDoubleSetting2 = 0.5;
 DogType defaultSampleDogType = DogType.cavalierKingCharlesSpaniel;
 
 late SharedPreferences prefs;
-late SettingsSkinDelegate skinDelegate;
+late DefaultSkin skinDelegate;
 
 class ExampleApp extends StatelessWidget {
   const ExampleApp({super.key});
 
   static void updateSkin() {
-    if (useDarkMode) {
-      skinDelegate = useMaterial ? MaterialDarkSettingsSkin() : CupertinoDarkSettingsSkin();
-    } else {
-      skinDelegate = useMaterial ? MaterialSettingsSkin() : CupertinoSettingsSkin();
-    }
+    // One skin covers both light and dark: it takes its colours from the theme below.
+    skinDelegate = useMaterial ? MaterialSettingsSkin() : CupertinoSettingsSkin();
+    themeMode.value = useDarkMode ? ThemeMode.dark : ThemeMode.light;
+  }
+
+  // The skins take their colours from these themes: the Material skin from `colorScheme`, and the Cupertino skin uses
+  // the iOS system colours with `cupertinoOverrideTheme`'s primary colour as its tint.
+  static ThemeData theme(Brightness brightness) {
+    return ThemeData(
+      // `fidelity` keeps the generated primary colour close to the seed, so it's the blue we asked for.
+      colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue, brightness: brightness, dynamicSchemeVariant: DynamicSchemeVariant.fidelity),
+      cupertinoOverrideTheme: const CupertinoThemeData(primaryColor: CupertinoColors.systemBlue),
+    );
   }
 
   // Build
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Gizmos.Dev Settings Screen Example',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        visualDensity: VisualDensity.adaptivePlatformDensity,
-      ),
-      home: MainView(title: 'Gizmos.Dev Settings Screen Example'),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: themeMode,
+      builder: (context, mode, _) {
+        return MaterialApp(
+          title: 'Gizmos.Dev Settings Screen Example',
+          theme: theme(Brightness.light),
+          darkTheme: theme(Brightness.dark),
+          themeMode: mode,
+          home: MainView(title: 'Gizmos.Dev Settings Screen Example'),
+        );
+      },
     );
   }
 }

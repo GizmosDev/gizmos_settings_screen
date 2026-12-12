@@ -64,7 +64,7 @@ class _OptionViewState extends State<OptionView> {
       appBar: AppBar(
         title: Text(widget.title, style: skinDelegate.appHeaderTextStyle(context)),
         iconTheme: IconThemeData(
-          color: skinDelegate.primaryColor(), //change your color here
+          color: skinDelegate.appHeaderTextColor(context),
         ),
         systemOverlayStyle: SystemUiOverlayStyle(
           statusBarBrightness: useDarkMode ? Brightness.dark : Brightness.light,
